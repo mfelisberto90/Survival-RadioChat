@@ -1,0 +1,44 @@
+# Environment & secret files (never commit real secrets)
+.env
+.env.*
+!.env.example
+
+# Dependencies & build outputs
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+
+# Test & coverage artifacts
+test-results/
+playwright-report/
+blob-report/
+coverage/
+.vitest/
+samples-local/
+
+# Tooling & OS noise
+.vite/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+
+# Video pipeline: internal, local-only, never committed
+video/
+video/node_modules/
+video/.venv/
+video/assets/frames/
+video/assets/tx-seq/
+video/assets/video-raw/
+video/assets/voice/
+video/assets/meta.json
+video/assets/radiochat.wav
+video/assets/tx.mp4
+video/out/
+video/scene/assets/
+video/scene/compositions/
+video/scene/index.html
+video/scene/.hyperframes/

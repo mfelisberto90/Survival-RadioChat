@@ -1,0 +1,32 @@
+{
+  "name": "survival-radiochat",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Offline-first tactical PWA for end-to-end encrypted text and compressed image transmission over analog walkie-talkie audio via ggwave and Web Crypto.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "derive-master-key": "node scripts/derive-master-key.mjs",
+    "security-lint": "python3 scripts/security-lint.py --self-test && python3 scripts/security-lint.py"
+  },
+  "dependencies": {
+    "@jsquash/webp": "^1.5.0",
+    "ggwave": "^0.4.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@tailwindcss/vite": "^4.1.4",
+    "@types/node": "^22.14.1",
+    "tailwindcss": "^4.1.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vite-plugin-pwa": "^1.0.0",
+    "vitest": "^3.1.3"
+  }
+}
