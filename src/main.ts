@@ -1,6 +1,7 @@
 import { registerSW } from 'virtual:pwa-register';
 import './styles/tactical.css';
 import { AppShell, type AppLoopbackBridge } from './ui/app-shell.js';
+import { requestPersistentStorage, watchOfflineState } from './pwa/offline-status.js';
 
 declare global {
   interface Window {
@@ -30,5 +31,17 @@ if ('serviceWorker' in navigator) {
         }
       });
     },
+    onRegisterError() {
+      app.setOfflineState('unsupported');
+    },
   });
+  watchOfflineState(navigator.serviceWorker, (state) => {
+    app.setOfflineState(state);
+    if (state === 'saved') {
+      // Keeps the saved copy from being evicted on phones that never install the app.
+      void requestPersistentStorage(navigator.storage);
+    }
+  });
+} else {
+  app.setOfflineState('unsupported');
 }

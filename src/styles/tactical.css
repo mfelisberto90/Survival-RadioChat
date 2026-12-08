@@ -767,6 +767,15 @@ body {
   margin-top: 2px !important;
 }
 
+.feed-sub[data-offline="saved"] {
+  color: var(--status-ok);
+  font-weight: 600;
+}
+
+.feed-sub[data-offline="unsupported"] {
+  color: var(--accent-amber);
+}
+
 .fig-phone {
   fill: var(--keycap-face);
   stroke: var(--border-strong);

@@ -4,6 +4,8 @@
 
 **Open it now:** <https://survival-radiochat.pages.dev>
 
+**No install needed.** Open the link once with internet and the app saves itself on your phone. When the screen says *Saved on this phone*, you can turn off Wi-Fi and mobile data and keep using it from the same link. Adding it to the home screen is optional.
+
 | Main screen | Choose how to send | Chat | Encryption code |
 |---|---|---|---|
 | ![Main screen with a three-step guide](screenshots/01-main-screen.png) | ![Encrypted or plain text choice](screenshots/03-send-choice.png) | ![Chat screen with a sent message](screenshots/04-chat.png) | ![Key vault](screenshots/02-key-vault.png) |
@@ -79,15 +81,15 @@ Phone A turns the message into sound, the walkie-talkie sends it over FM, and Ph
 
 ---
 
-## Install on your phone
+## Add it to your home screen (optional)
 
-It is a Progressive Web App: install it from the browser, with no app store and no account.
+You don't have to install anything: the link works on its own, online or offline. Adding it to the home screen gives you an icon and a full-screen view.
 
 **iPhone (Safari):** open the site, tap **Share**, then **Add to Home Screen**, then **Add**.
 
 **Android (Chrome):** open the site, tap the **⋮** menu, then **Install app** (or **Add to Home screen**).
 
-**Offline:** open the site once with internet so it can save itself (about 1.8 MB). After that it opens and works in airplane mode.
+**Offline:** the first visit saves the whole app on the phone (about 1.8 MB) and asks the browser to keep it. After that it opens and works in airplane mode, whether you installed it or not. If the status line says *Online only*, the browser can't save it (some private browsing modes): keep the page open while you use it.
 
 ## Microphone not working?
 

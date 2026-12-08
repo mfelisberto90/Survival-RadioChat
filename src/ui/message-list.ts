@@ -82,6 +82,7 @@ export class MessageList {
   readonly element: HTMLElement;
   private readonly callbacks: MessageListCallbacks;
   private readonly emptyEl: HTMLElement;
+  private readonly offlineNoteEl: HTMLElement;
   private readonly rxProgressMap = new Map<number, RxProgressSlot>();
   private rxEtaTimer: ReturnType<typeof setInterval> | null = null;
   private readonly entries = new Map<string, FeedEntry>();
@@ -98,8 +99,16 @@ export class MessageList {
     this.element.setAttribute('aria-relevant', 'additions text');
     this.element.setAttribute('aria-label', 'Message feed');
 
-    this.emptyEl = buildQuickStart();
+    const quickStart = buildQuickStart();
+    this.emptyEl = quickStart.section;
+    this.offlineNoteEl = quickStart.offlineNote;
     this.element.append(this.emptyEl);
+  }
+
+  /** Shows whether the app is saved on this device (quick-start subtitle). */
+  setOfflineNote(text: string, state: string): void {
+    this.offlineNoteEl.textContent = text;
+    this.offlineNoteEl.dataset['offline'] = state;
   }
 
   private syncEmptyState(): void {
@@ -547,7 +556,7 @@ function buildSoundLinkFigure(): SVGSVGElement {
   return svg;
 }
 
-function buildQuickStart(): HTMLElement {
+function buildQuickStart(): { section: HTMLElement; offlineNote: HTMLElement } {
   const section = document.createElement('section');
   section.className = 'feed-empty';
   section.setAttribute('aria-labelledby', 'feed-empty-title');
@@ -561,7 +570,8 @@ function buildQuickStart(): HTMLElement {
   title.textContent = 'Send messages over sound';
   const sub = document.createElement('p');
   sub.className = 'feed-sub';
-  sub.textContent = 'No internet needed.';
+  sub.textContent = 'No internet needed once saved.';
+  sub.dataset['offline'] = 'checking';
   headText.append(title, sub);
   header.append(buildSoundLinkFigure(), headText);
 
@@ -588,5 +598,5 @@ function buildQuickStart(): HTMLElement {
     'For privacy, put the same code on both phones in Keys. Without a code you can still send as plain text.';
 
   section.append(header, list, lead, tip);
-  return section;
+  return { section, offlineNote: sub };
 }
