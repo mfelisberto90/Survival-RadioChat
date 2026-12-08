@@ -77,6 +77,7 @@ import { RadioSettingsSheet, type RadioSettingsState } from './radio-settings-sh
 import { createTacticalIcon } from './tactical-icons.js';
 import { VuSpectrumCanvas, type UiThemeMode } from './vu-spectrum-canvas.js';
 import { CryptoWorkerClient, DspWorkerClient, WorkerRpcError } from './worker-clients.js';
+import { describeOfflineState, type OfflineState } from '../pwa/offline-status.js';
 
 export interface AppLoopbackBridge {
   injectRxPcm(samples: Float32Array): Promise<void>;
@@ -145,6 +146,7 @@ export class AppShell {
 
   private readonly vuCanvas: VuSpectrumCanvas;
   private readonly messageList: MessageList;
+  private idleStatusText = `${describeOfflineState('checking').status} | Standby`;
   private readonly composerBar: ComposerGroup;
   private readonly mainComposer: ComposerBar;
   private chatComposer: ComposerBar | null = null;
@@ -398,7 +400,7 @@ export class AppShell {
     this.statusEl = document.createElement('p');
     this.statusEl.className = 'brand-status';
     this.statusEl.setAttribute('role', 'status');
-    this.statusEl.textContent = 'Offline ready | Standby';
+    this.statusEl.textContent = this.idleStatusText;
 
     this.keyIndicatorEl = document.createElement('div');
     this.keyIndicatorEl.className = 'key-indicator';
@@ -827,6 +829,20 @@ export class AppShell {
     this.vuCanvas.start();
     this.syncProfileButtons();
     this.syncKeyIndicator();
+  }
+
+  /**
+   * Reflects whether the app is saved for offline use. The status line only changes while it
+   * still shows the idle text, so a live TX or RX message is never overwritten.
+   */
+  setOfflineState(state: OfflineState): void {
+    const copy = describeOfflineState(state);
+    const nextIdle = `${copy.status} | Standby`;
+    if (this.statusEl.textContent === this.idleStatusText) {
+      this.statusEl.textContent = nextIdle;
+    }
+    this.idleStatusText = nextIdle;
+    this.messageList.setOfflineNote(copy.note, state);
   }
 
   notifyUpdateAvailable(reloadFn: () => void): void {
