@@ -186,3 +186,12 @@ To rebuild the `ROBUSTO` OFDM WebAssembly modules from the upstream `0BSD` C++ s
 Bug reports and ideas are welcome in [GitHub issues](https://github.com/mfelisberto90/Survival-RadioChat/issues). Please include the phone, browser, radio profile and the steps that led to the problem.
 
 Released under the [MIT License](LICENSE). Third-party parts keep their own licences.
+
+## Disclaimer
+
+This project is for education and research into acoustic data links. It is beta software, provided "as is" without warranty of any kind, as the [MIT License](LICENSE) states.
+
+- **Not a life-safety tool.** Do not rely on it as your only way to call for help. In an emergency, contact the local emergency services by any means you have.
+- **Radio rules are your responsibility.** Sending data over walkie-talkies or other radios may be restricted where you live. Some licences, such as amateur radio licences in many countries, forbid encrypted messages. Check the rules of your local regulator (in the UK, Ofcom) before you transmit, and use **Plain text** where encryption is not allowed.
+- **Lawful use only.** You are responsible for how you use this software and for what you send with it. The authors and contributors do not support misuse and accept no liability for any damage, loss or legal consequence that comes from using it.
+- **No security guarantee.** The encryption has not had an independent audit. Do not use it to protect information whose exposure could put anyone at risk.
